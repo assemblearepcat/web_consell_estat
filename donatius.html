@@ -47,9 +47,6 @@
     .brand strong { font-family: var(--font-heading); font-size: .95rem; }
     .brand small { color: var(--color-muted); font-size: .69rem; letter-spacing: .09em; text-transform: uppercase; }
     .header-action { display: none; }
-    .logos { display: flex; align-items: center; gap: 14px; }
-    .logos img { width: 38px; height: 38px; object-fit: contain; }
-    .logos img:last-child { width: 44px; }
     .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; border: 1px solid transparent; border-radius: 4px; background: var(--color-secondary); color: #fff; font-size: .94rem; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
     .btn:hover { transform: translateY(-2px); background: #7f151d; box-shadow: 0 10px 24px rgba(158, 27, 36, .2); }
     .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
@@ -91,18 +88,25 @@
     .final-cta p { max-width: 640px; margin: 14px auto 23px; color: rgba(255,255,255,.8); }
     .final-cta .btn { background: var(--color-accent); color: var(--color-primary); }
     .final-cta .btn:hover { background: #dfb943; }
-    .site-footer { padding: 40px 0 28px; background: #14213b; color: rgba(255,255,255,.78); }
-    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 26px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.17); }
-    .footer-identity { max-width: 610px; }
-    .footer-identity strong { display: block; margin-bottom: 7px; color: #fff; font-family: var(--font-heading); }
-    .footer-identity p { font-size: .87rem; }
-    .footer-logos { display: flex; align-items: center; gap: 16px; }
-    .footer-logos img { width: 45px; height: 45px; object-fit: contain; }
-    .footer-logos img:nth-child(2) { width: 39px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 22px; }
-    .footer-links a { color: rgba(255,255,255,.82); font-size: .84rem; text-decoration: none; }
-    .footer-links a:hover { color: #f0d77f; }
-    .copyright { margin-top: 18px; font-size: .76rem; color: rgba(255,255,255,.58); }
+    .association-address { margin-top: 18px; color: var(--color-muted); font-size: .84rem; }
+    .site-footer { padding: 56px 0 24px; background: #5c84b4; color: #fff; }
+    .site-footer a { color: #fff; }
+    .site-footer a:hover { color: #fffdd0; }
+    .site-footer .btn--white { color: #2f5597; background: #fff; }
+    .site-footer .btn--white:hover { color: #fff; background: #2f5597; }
+    .footer-main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: 44px 0 34px; border-bottom: 1px solid rgba(255,255,255,.28); }
+    .footer-cta h2 { max-width: 38ch; margin: 0 0 16px; color: #fff; font-size: clamp(.95rem, 1.4vw, 1.1rem); font-weight: 600; line-height: 1.5; }
+    .footer-cta h2 span { display: block; font-weight: 400; }
+    .footer-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: end; padding: 0; }
+    .footer-logo { text-align: center; }
+    .footer-logo img { width: auto; height: 62px; max-width: 100%; margin: 0 auto 10px; object-fit: contain; }
+    .footer-logo--portrait img { height: 78px; }
+    .footer-logo p { margin: 0; font-size: .78rem; font-weight: 700; line-height: 1.45; letter-spacing: .06em; text-transform: uppercase; }
+    .footer-logo p em { display: block; font-size: .72rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+    .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 22px; font-size: .82rem; }
+    .footer-bottom p { margin: 0; opacity: .9; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer-links a { text-decoration: underline; text-underline-offset: 3px; }
 
     @media (min-width: 720px) {
       .header-action { display: inline-flex; min-height: 42px; padding: 10px 16px; font-size: .82rem; }
@@ -115,6 +119,10 @@
       .step { grid-template-columns: 1fr; align-content: start; padding: 25px; }
       .step-number { margin-bottom: 5px; }
     }
+    @media (max-width: 820px) {
+      .footer-main { grid-template-columns: 1fr; text-align: left; }
+      .footer-logos { gap: 12px; }
+    }
     @media (max-width: 430px) {
       .container { width: min(var(--container), calc(100% - 30px)); }
       .header-inner { gap: 8px; }
@@ -122,11 +130,10 @@
       .brand img { width: 39px; height: 39px; }
       .brand strong { font-size: .83rem; }
       .brand small { font-size: .59rem; }
-      .logos { gap: 7px; }
-      .logos img { width: 29px; height: 29px; }
-      .logos img:last-child { width: 32px; }
       .btn { width: 100%; }
       .header-action { display: none; }
+      .footer-logo img { height: 54px; }
+      .footer-logo--portrait img { height: 68px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -140,12 +147,7 @@
         <img src="assets/img/logo-consell.png" alt="">
         <span><strong>Consell d'Estat</strong><small>Confederació Catalana</small></span>
       </a>
-      <div class="logos" aria-label="Emblemes institucionals">
-        <img src="assets/img/emblema-arc-2023.png" alt="Assemblea de Representants">
-        <img src="assets/img/julianna-flag.png" alt="Emblema institucional">
-        <img src="assets/img/01a-assemblea-representants-escut-d-armes-01.svg" alt="Escut institucional">
-      </div>
-      <a class="btn header-action" href="https://consellestat.cat">Pre-registra't i col·labora <span aria-hidden="true">→</span></a>
+      <a class="btn header-action" href="https://cens.consellestat.cat">Fes un Donatiu <span aria-hidden="true">→</span></a>
     </div>
   </header>
 
@@ -156,7 +158,7 @@
         <h1>Bastint la República Catalana des de la base: sostén les estructures de la Confederació</h1>
         <p class="hero-copy">Des del Col·lectiu 27 d'Octubre, impulsat el 24 de juliol de 2018, i el projecte assembleari definit el 9 de setembre de 2019 i constituït aquell mateix mes, treballem per fer possible l'alliberament nacional amb projectes socials, econòmics i institucionals. La teva aportació ajuda a mantenir aquesta feina col·lectiva i les eines digitals que la fan avançar.</p>
         <div class="hero-meta">
-          <a class="btn" href="https://consellestat.cat">Fes el pre-registre per fer un donatiu <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://cens.consellestat.cat">Fes un Donatiu <span aria-hidden="true">→</span></a>
           <span class="season">Llibertat · Democràcia · Fraternitat</span>
         </div>
         <p style="max-width:650px;margin-top:16px;color:rgba(255,255,255,.72);font-size:.82rem">Per seguretat jurídica i transparència, les aportacions requereixen identificació prèvia al Cens Sobirà.</p>
@@ -199,7 +201,12 @@
           <article class="project-card">
             <span class="project-icon" aria-hidden="true">06</span>
             <h3>Infraestructura digital sobirana</h3>
-            <p>Portals institucionals, repositoris oberts de GitHub i sistemes de gestió per documentar els projectes i reforçar l'autonomia tecnològica de la iniciativa.</p>
+            <p>Els donatius contribueixen a cobrir el domini, els allotjaments web (hosting), el manteniment dels portals, les xarxes socials i la feina dels tècnics que els fan possibles, a més de sostenir les eines digitals i repositoris oberts del projecte.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-icon" aria-hidden="true">07</span>
+            <h3>Projecte web Stasi ID8</h3>
+            <p>Desenvolupament del projecte web Stasi ID8 per ampliar els serveis digitals sobirans. <a href="https://stasi.nodecat.ch" target="_blank" rel="noopener noreferrer">Visita stasi.nodecat.ch</a>.</p>
           </article>
         </div>
       </div>
@@ -239,6 +246,7 @@
           </article>
         </div>
         <p class="legal-note">Nota fiscal: l'entitat és una associació ordinària inscrita. El justificant acredita el pagament, però l'aportació no comporta deducció fiscal a l'IRPF ni a l'impost de societats (IS).</p>
+        <p class="association-address">Adreça: Rambla Catalunya, 38, 08007, Barcelona CF, Confederació Catalana.</p>
       </div>
     </section>
 
@@ -247,31 +255,33 @@
         <p class="eyebrow">Campanya Nadal i Reis 2026-2027</p>
         <h2>Ajuda'ns a continuar bastint estructures des de la base</h2>
         <p>Comença pel pre-registre identificat al portal institucional. Allà trobaràs el procés per formalitzar la teva col·laboració.</p>
-        <a class="btn" href="https://consellestat.cat">Anar al pre-registre <span aria-hidden="true">→</span></a>
+        <a class="btn" href="https://cens.consellestat.cat">Fes un Donatiu <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top">
-        <div class="footer-identity">
-          <strong>Associació Pancatalanista de l'Assemblea de Representants per la República Catalana</strong>
-          <p>NIF: G02988228 · Rambla Catalunya, 37, àtic 1a, 08007 Barcelona, Catalunya.</p>
+      <div class="footer-main">
+        <div class="footer-logos">
+          <div class="footer-logo"><img src="assets/img/emblema-arc-2023.png" alt="Emblema de l'Assemblea de Representants"><p>Assemblea de Representants<em>Confederació Catalana</em></p></div>
+          <div class="footer-logo footer-logo--portrait"><img src="assets/img/julianna-flag.png" alt="Emblema del Consell d'Estat"><p>Consell d'Estat<em>Confederació Catalana</em></p></div>
+          <div class="footer-logo"><img src="assets/img/01a-assemblea-representants-escut-d-armes-01.svg" alt="Escut de la Generalitat Federal"><p>Generalitat Federal<em>Confederació Catalana</em></p></div>
         </div>
-        <div class="footer-logos" aria-label="Emblemes institucionals">
-          <img src="assets/img/emblema-arc-2023.png" alt="Assemblea de Representants">
-          <img src="assets/img/julianna-flag.png" alt="Consell d'Estat">
-          <img src="assets/img/01a-assemblea-representants-escut-d-armes-01.svg" alt="Escut institucional">
+        <div class="footer-cta">
+          <h2>Tens una idea què vulguis compartir amb nosaltres? <span>Vols formar-ne part del procés constituent?</span></h2>
+          <a class="btn btn--white" href="contacte.html">Contacta amb nosaltres</a>
         </div>
       </div>
-      <nav class="footer-links" aria-label="Enllaços legals">
-        <a href="legal.html">Avís legal</a>
-        <a href="contingut.html">Contingut del web</a>
-        <a href="manual.html">Manual d'ús</a>
-        <a href="contacte.html">Contacte</a>
-      </nav>
-      <p class="copyright">© 2026 · Consell d'Estat de la Confederació Catalana</p>
+      <div class="footer-bottom">
+        <nav class="footer-links" aria-label="Enllaços legals">
+          <a href="legal.html">Avís legal</a>
+          <a href="contingut.html">Contingut del web</a>
+          <a href="manual.html">Manual d'ús</a>
+          <a href="contacte.html">Contacte</a>
+        </nav>
+        <p>© 2027. Tots els drets reservats.</p>
+      </div>
     </div>
   </footer>
   <script>
