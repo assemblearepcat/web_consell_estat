@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sostén les estructures de la Confederació Catalana. Coneix els projectes i inicia el pre-registre identificat per col·laborar amb la campanya de Nadal i Reis 2026-2027.">
+  <meta name="theme-color" content="#1B2A4A">
+  <title>Donatius · Nadal i Reis 2026-2027 | Consell d'Estat</title>
+  <link rel="icon" type="image/png" href="assets/img/julianna_cat.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --color-primary: #1B2A4A;
+      --color-secondary: #9E1B24;
+      --color-accent: #C59B27;
+      --color-bg: #F8F7F4;
+      --color-surface: #FFFFFF;
+      --color-text: #1E242B;
+      --color-muted: #59616b;
+      --color-line: #E2E0D8;
+      --font-heading: "Merriweather", Georgia, serif;
+      --font-body: "Inter", Arial, sans-serif;
+      --container: 1160px;
+      --shadow: 0 18px 48px rgba(27, 42, 74, .09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 16px/1.7 var(--font-body); }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .container { width: min(var(--container), calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow { margin: 0 0 12px; color: var(--color-secondary); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3 { margin: 0; color: var(--color-primary); font-family: var(--font-heading); line-height: 1.24; }
+    h1 { max-width: 850px; font-size: clamp(2.35rem, 8vw, 4.55rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.8rem, 5vw, 2.7rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0; }
+    .site-header { position: relative; z-index: 2; background: var(--color-surface); border-bottom: 1px solid var(--color-line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 82px; padding-block: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--color-primary); text-decoration: none; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; }
+    .brand span { display: grid; line-height: 1.25; }
+    .brand strong { font-family: var(--font-heading); font-size: .95rem; }
+    .brand small { color: var(--color-muted); font-size: .69rem; letter-spacing: .09em; text-transform: uppercase; }
+    .header-action { display: none; }
+    .logos { display: flex; align-items: center; gap: 14px; }
+    .logos img { width: 38px; height: 38px; object-fit: contain; }
+    .logos img:last-child { width: 44px; }
+    .btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; border: 1px solid transparent; border-radius: 4px; background: var(--color-secondary); color: #fff; font-size: .94rem; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none; transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+    .btn:hover { transform: translateY(-2px); background: #7f151d; box-shadow: 0 10px 24px rgba(158, 27, 36, .2); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    .hero { position: relative; overflow: hidden; padding: clamp(74px, 12vw, 142px) 0 clamp(72px, 10vw, 118px); background: var(--color-primary); color: #fff; }
+    .hero::after { position: absolute; right: -120px; bottom: -240px; width: 520px; height: 520px; border: 1px solid rgba(197, 155, 39, .42); border-radius: 50%; content: ""; box-shadow: 0 0 0 34px rgba(197, 155, 39, .05), 0 0 0 70px rgba(197, 155, 39, .04); }
+    .hero .container { position: relative; z-index: 1; }
+    .hero .eyebrow { color: #e6c45f; }
+    .hero h1 { color: #fff; }
+    .hero-copy { max-width: 770px; margin-top: 24px; color: rgba(255,255,255,.86); font-size: clamp(1rem, 2.2vw, 1.18rem); }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; }
+    .hero-meta span { color: rgba(255,255,255,.77); font-size: .88rem; }
+    .season { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid rgba(230,196,95,.5); border-radius: 3px; color: #f0d77f; font-size: .78rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .season::before { width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); content: ""; }
+    .section { padding: clamp(64px, 9vw, 100px) 0; }
+    .section-head { max-width: 720px; margin-bottom: 34px; }
+    .section-head > p:last-child { margin-top: 15px; color: var(--color-muted); }
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .project-card { position: relative; overflow: hidden; min-height: 215px; padding: 25px; border: 1px solid var(--color-line); border-radius: 5px; background: var(--color-surface); box-shadow: 0 4px 14px rgba(27,42,74,.025); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .project-card::before { position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--color-accent); content: ""; transform: scaleY(.35); transform-origin: top; transition: transform .22s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: #c9c4b5; box-shadow: var(--shadow); }
+    .project-card:hover::before { transform: scaleY(1); }
+    .project-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 18px; border: 1px solid #e8dfc7; border-radius: 50%; color: var(--color-secondary); font-family: var(--font-heading); font-size: 1.15rem; }
+    .project-card h3 { margin-bottom: 9px; }
+    .project-card p { color: var(--color-muted); font-size: .93rem; }
+    .history { background: #efede7; }
+    .history-inner { display: grid; gap: 30px; align-items: center; }
+    .history-copy { max-width: 680px; }
+    .history-copy > p:last-child { margin-top: 16px; color: var(--color-muted); }
+    .values { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .values span { padding: 7px 12px; border: 1px solid #d5c9a9; border-radius: 3px; color: var(--color-primary); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .steps { display: grid; gap: 14px; margin-top: 34px; }
+    .step { display: grid; grid-template-columns: 44px 1fr; gap: 15px; padding: 21px; border: 1px solid var(--color-line); border-radius: 5px; background: var(--color-surface); }
+    .step-number { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: var(--color-primary); color: #fff; font-family: var(--font-heading); font-size: 1.05rem; }
+    .step h3 { margin: 4px 0 7px; }
+    .step p { color: var(--color-muted); font-size: .91rem; }
+    .legal-note { margin-top: 22px; padding: 17px 19px; border-left: 3px solid var(--color-accent); background: #f1efe9; color: #4f555d; font-size: .86rem; }
+    .final-cta { padding: 52px 0; background: var(--color-primary); color: #fff; text-align: center; }
+    .final-cta h2 { color: #fff; }
+    .final-cta p { max-width: 640px; margin: 14px auto 23px; color: rgba(255,255,255,.8); }
+    .final-cta .btn { background: var(--color-accent); color: var(--color-primary); }
+    .final-cta .btn:hover { background: #dfb943; }
+    .site-footer { padding: 40px 0 28px; background: #14213b; color: rgba(255,255,255,.78); }
+    .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 26px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.17); }
+    .footer-identity { max-width: 610px; }
+    .footer-identity strong { display: block; margin-bottom: 7px; color: #fff; font-family: var(--font-heading); }
+    .footer-identity p { font-size: .87rem; }
+    .footer-logos { display: flex; align-items: center; gap: 16px; }
+    .footer-logos img { width: 45px; height: 45px; object-fit: contain; }
+    .footer-logos img:nth-child(2) { width: 39px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 22px; }
+    .footer-links a { color: rgba(255,255,255,.82); font-size: .84rem; text-decoration: none; }
+    .footer-links a:hover { color: #f0d77f; }
+    .copyright { margin-top: 18px; font-size: .76rem; color: rgba(255,255,255,.58); }
+
+    @media (min-width: 720px) {
+      .header-action { display: inline-flex; min-height: 42px; padding: 10px 16px; font-size: .82rem; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .project-card { padding: 30px; }
+      .history-inner { grid-template-columns: minmax(0, 1.25fr) minmax(190px, .75fr); }
+      .history-seal { justify-self: center; width: 170px; height: 170px; padding: 24px; border: 1px solid rgba(197,155,39,.7); border-radius: 50%; }
+      .history-seal img { width: 100%; height: 100%; object-fit: contain; }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .step { grid-template-columns: 1fr; align-content: start; padding: 25px; }
+      .step-number { margin-bottom: 5px; }
+    }
+    @media (max-width: 430px) {
+      .container { width: min(var(--container), calc(100% - 30px)); }
+      .header-inner { gap: 8px; }
+      .brand { gap: 8px; }
+      .brand img { width: 39px; height: 39px; }
+      .brand strong { font-size: .83rem; }
+      .brand small { font-size: .59rem; }
+      .logos { gap: 7px; }
+      .logos img { width: 29px; height: 29px; }
+      .logos img:last-child { width: 32px; }
+      .btn { width: 100%; }
+      .header-action { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://consellestat.cat" aria-label="Torna al Consell d'Estat">
+        <img src="assets/img/logo-consell.png" alt="">
+        <span><strong>Consell d'Estat</strong><small>Confederació Catalana</small></span>
+      </a>
+      <div class="logos" aria-label="Emblemes institucionals">
+        <img src="assets/img/emblema-arc-2023.png" alt="Assemblea de Representants">
+        <img src="assets/img/julianna-flag.png" alt="Emblema institucional">
+        <img src="assets/img/01a-assemblea-representants-escut-d-armes-01.svg" alt="Escut institucional">
+      </div>
+      <a class="btn header-action" href="https://consellestat.cat">Pre-registra't i col·labora <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Campanya de Nadal i Reis · 2026-2027</p>
+        <h1>Bastint la República Catalana des de la base: sostén les estructures de la Confederació</h1>
+        <p class="hero-copy">Des del Col·lectiu 27 d'Octubre, impulsat el 24 de juliol de 2018, i el projecte assembleari definit el 9 de setembre de 2019 i constituït aquell mateix mes, treballem per fer possible l'alliberament nacional amb projectes socials, econòmics i institucionals. La teva aportació ajuda a mantenir aquesta feina col·lectiva i les eines digitals que la fan avançar.</p>
+        <div class="hero-meta">
+          <a class="btn" href="https://consellestat.cat">Fes el pre-registre per fer un donatiu <span aria-hidden="true">→</span></a>
+          <span class="season">Llibertat · Democràcia · Fraternitat</span>
+        </div>
+        <p style="max-width:650px;margin-top:16px;color:rgba(255,255,255,.72);font-size:.82rem">Per seguretat jurídica i transparència, les aportacions requereixen identificació prèvia al Cens Sobirà.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projectes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Una feina compartida</p>
+          <h2>Què ajudes a sostenir amb el teu donatiu?</h2>
+          <p>Una síntesi dels projectes, les propostes i les eines desenvolupades per convertir una aspiració col·lectiva en estructures i serveis concrets.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-icon" aria-hidden="true">01</span>
+            <h3>Cens Sobirà i identitat digital</h3>
+            <p>El registre de ciutadania constituent, el Document d'Identitat Català (DIC) i els certificats de pertinença a la minoria nacional, articulats a través del Cens Sobirà.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-icon" aria-hidden="true">02</span>
+            <h3>Marc constituent i Parlament Federal</h3>
+            <p>Una Llei Fonamental provisional, l'organització d'una cambra federal i un sistema electoral de síndics i veguers, amb representació dels territoris d'Ultramar. També, la restitució simbòlica del pavelló tricolor a Perpinyà el 2020.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-icon" aria-hidden="true">03</span>
+            <h3>Sobirania econòmica i serveis</h3>
+            <p>Propostes per a la Lliura Catalana (Ꞓ), l'Agència Federal de Tributs i Finances, l'organització de serveis de socors social i sanitari, i uns indicatius postals propis.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-icon" aria-hidden="true">04</span>
+            <h3>Justícia i seguretat</h3>
+            <p>Les bases d'un poder judicial independent amb un Alt Tribunal i la proposta de restitució organitzativa del Reial Cos de Guàrdies Catalanes, com a projectes institucionals en desenvolupament.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-icon" aria-hidden="true">05</span>
+            <h3>Esport i mobilització nacional</h3>
+            <p>L'impuls de la Federació d'Associacions Independents de l'Esport panCatalà (FAIEC) i la mobilització ciutadana, inclosa la convocatòria de l'11 de setembre de 2026 a Lleida.</p>
+          </article>
+          <article class="project-card">
+            <span class="project-icon" aria-hidden="true">06</span>
+            <h3>Infraestructura digital sobirana</h3>
+            <p>Portals institucionals, repositoris oberts de GitHub i sistemes de gestió per documentar els projectes i reforçar l'autonomia tecnològica de la iniciativa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section history">
+      <div class="container history-inner">
+        <div class="history-copy">
+          <p class="eyebrow">Del compromís a les estructures</p>
+          <h2>Una trajectòria de feina sostinguda des de la base</h2>
+          <p>El projecte neix de la voluntat de donar continuïtat a l'organització popular i de preparar les condicions polítiques, socials i econòmiques per a l'autodeterminació. Al llarg dels anys s'han definit propostes, publicat materials, obert espais digitals i creat estructures de participació.</p>
+          <div class="values" aria-label="Valors del projecte"><span>Llibertat</span><span>Democràcia</span><span>Fraternitat</span></div>
+        </div>
+        <div class="history-seal"><img src="assets/img/01a-assemblea-representants-escut-d-armes-01.svg" alt="Escut de l'Assemblea de Representants"></div>
+      </div>
+    </section>
+
+    <section class="section" id="com-col·laborar">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Procés de col·laboració</p>
+          <h2>Com funciona l'aportació?</h2>
+          <p>Un procés identificat i transparent, sense formularis de pagament ni passarel·les incrustades en aquesta pàgina.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">1</span>
+            <div><h3>Pre-registre identificat</h3><p>Accedeix al portal del Consell d'Estat i inicia el pre-registre a cens.consellestat.cat amb les teves dades bàsiques. Les aportacions no són anònimes.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-number">2</span>
+            <div><h3>Aportació voluntària</h3><p>Un cop completat el pre-registre, podràs escollir l'import i si vols fer una aportació puntual o periòdica als projectes.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-number">3</span>
+            <div><h3>Justificant nominatiu</h3><p>L'entitat emet un justificant oficial nominatiu que acredita la teva aportació econòmica.</p></div>
+          </article>
+        </div>
+        <p class="legal-note">Nota fiscal: l'entitat és una associació ordinària inscrita. El justificant acredita el pagament, però l'aportació no comporta deducció fiscal a l'IRPF ni a l'impost de societats (IS).</p>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <p class="eyebrow">Campanya Nadal i Reis 2026-2027</p>
+        <h2>Ajuda'ns a continuar bastint estructures des de la base</h2>
+        <p>Comença pel pre-registre identificat al portal institucional. Allà trobaràs el procés per formalitzar la teva col·laboració.</p>
+        <a class="btn" href="https://consellestat.cat">Anar al pre-registre <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <strong>Associació Pancatalanista de l'Assemblea de Representants per la República Catalana</strong>
+          <p>NIF: G02988228 · Rambla Catalunya, 37, àtic 1a, 08007 Barcelona, Catalunya.</p>
+        </div>
+        <div class="footer-logos" aria-label="Emblemes institucionals">
+          <img src="assets/img/emblema-arc-2023.png" alt="Assemblea de Representants">
+          <img src="assets/img/julianna-flag.png" alt="Consell d'Estat">
+          <img src="assets/img/01a-assemblea-representants-escut-d-armes-01.svg" alt="Escut institucional">
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Enllaços legals">
+        <a href="legal.html">Avís legal</a>
+        <a href="contingut.html">Contingut del web</a>
+        <a href="manual.html">Manual d'ús</a>
+        <a href="contacte.html">Contacte</a>
+      </nav>
+      <p class="copyright">© 2026 · Consell d'Estat de la Confederació Catalana</p>
+    </div>
+  </footer>
+  <script>
+    document.documentElement.classList.add("js-ready");
+    const cards = document.querySelectorAll(".project-card, .step");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.animate(
+              [{ opacity: 0.72, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+              { duration: 360, easing: "ease-out", fill: "both" }
+            );
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      cards.forEach((card) => observer.observe(card));
+    }
+  </script>
+</body>
+</html>
